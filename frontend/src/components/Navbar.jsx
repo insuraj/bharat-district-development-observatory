@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import emblem from '../assets/emblem-gold.png';
 
 const PRIMARY = [
   ['home', 'Overview'], ['districts', 'Districts'], ['compare', 'Compare'],
@@ -15,9 +16,12 @@ export default function Navbar({ page, go }) {
   const navigate = (key) => { go(key); setExpanded(false); };
   return (
     <header className="navbar">
-      <button className="brand" onClick={() => navigate('home')}>
-        <span className="brand-mark">B</span>
-        <span><strong>BDDO</strong><small>Bharat District Development Observatory</small></span>
+      <button className="brand" onClick={() => navigate('home')} aria-label="BDDO home">
+        <img className="brand-emblem" src={emblem} alt="State Emblem of India" />
+        <span className="brand-copy">
+          <strong>BDDO</strong>
+          <small>Bharat District Development Observatory</small>
+        </span>
       </button>
       <nav aria-label="Main navigation">
         {PRIMARY.map(([key,label]) => <button key={key} className={page === key ? 'active' : ''} onClick={() => navigate(key)}>{label}</button>)}
