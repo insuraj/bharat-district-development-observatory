@@ -1,0 +1,18 @@
+BDDO PILOT DATA VALIDATION SUMMARY
+
+Validation utility: scripts/validate_project_data.py
+Dataset: data/processed/*.csv
+
+District records: 16
+States/UTs represented: 16
+Indicator definitions: 7
+District-indicator rows: 112
+Unavailable observations: 2
+Source register entries: 16
+Duplicate district/indicator keys: 0
+Unknown district references: 0
+Percentage values outside 0-100: 0
+
+Result: structural validation passed against the pilot CSV package.
+
+Important limitation: structural validation checks schema and consistency only. It does not verify that sample indicator values are official or factually correct. The pilot indicator values remain prototype sample data.

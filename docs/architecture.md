@@ -1,20 +1,46 @@
-# Architecture
+# BDDO architecture
 
-```
-Browser (React + Vite, Leaflet map)
-  Home / Districts / Profile / Compare / Analytics / Data & Indices /
-  Schemes / Infrastructure / History & Culture / Directory / Reports / About
-        |  HTTP JSON (/api, proxied in dev)
-Flask REST API
-˜XÚÙ[™Ø\œJBˆ\ÝšXÝÈ0­È[™XØ]ÜœÈ0­È›Ú™XÝÈ0­È˜XÚ[]Y\È0­ÈÙ™šXÚX[È0­ÂˆÛÛ\\™H0­ÈÛÝ\˜Ù\È0­È[˜[]XÜÈ
-Ý]ËØÛÜœ™[][Û‹ÒËSYX[œÊH0­ÈÛÜœ™XÝ[ÛœÂˆ”ÔS]H
-›ÝÝ\JHOˆÜÝÜ™TÔS' + PostGIS (later)
-Data: official files -> data/raw -> cleaning -> validation -> data/processed -> DB
-Analysis: pandas / scikit-learn scripts in analysis/
+```text
+Browser
+  React + Vite
+  â”œâ”€â”€ Overview / map explorer
+  â”œâ”€â”€ District directory and profiles
+  â”œâ”€â”€ Comparison and analytics
+  â”œâ”€â”€ Data & Indices
+  â”œâ”€â”€ Schemes / Infrastructure / History & Culture / Public Directory
+  â””â”€â”€ Reports / About / correction form
+          â”‚ JSON over HTTP (/api)
+          â–¼
+Python Flask REST API
+  â”œâ”€â”€ district and indicator endpoints
+  â”œâ”€â”€ comparison and source endpoints
+  â”œâ”€â”€ analytics endpoints
+  â””â”€â”€ correction-request validation
+          â”‚
+          â–¼
+SQLite prototype database
+  â–²
+  â”‚ seeded from CSV files in data/processed/
+  â–¼
+District master, indicator observations, source register,
+projects, facilities, public directory and cluster output
+
+Analysis: Pandas + NumPy + Scikit-learn scripts in analysis/
+Tests: pytest checks in tests/
 ```
 
-2D map first: cheaper, testable, sufficient for navigation. Evaluate 3D only
-after the map-to-profile flow works; check provider pricing, terms and India
-coverage, and keep the 2D fallback. Pilot pins are headquarters points, not
-map boundaries â€” replace with a licensed official boundary GeoJSON and a
-name/code crosswalk before polygon selection.
+## Frontend
+
+React components and page modules render the user interface. Vite provides the development server and proxies API requests to Flask. Leaflet displays the India overview map with pilot district-headquarters points.
+
+## Backend and storage
+
+Flask exposes JSON endpoints. The SQLite database is a local prototype store populated from the processed CSV files. Correction requests are validated and stored with a pending-review status. PostgreSQL/PostGIS is a future option for multi-user operation and spatial queries.
+
+## Geographic scope
+
+The current map uses headquarters coordinates as point markers. These are not district boundary polygons and do not support a claim of complete district-level GIS coverage. Polygon selection requires a licensed authoritative boundary dataset, stable district codes and a documented boundary-version crosswalk.
+
+## Data flow
+
+Official source files should be preserved unchanged in `data/raw/`, processed through documented scripts, validated, then published in `data/processed/`. Every released value should carry a source, definition, geography, reference period, extraction date and status.

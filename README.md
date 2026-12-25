@@ -1,146 +1,130 @@
 # Bharat District Development Observatory (BDDO)
 
-An interactive, data-driven digital platform for understanding India's districts:
-**India map → state/district selection → sourced district profile → indicators and charts → reproducible clustering.**
+**Bharat District Development Observatory** is an academic prototype for exploring district-level information through a searchable web interface, indicator comparison and introductory analytics.
 
-Academic prototype (BS Computer Science and Data Analytics, 2026–27). The long-term
-vision is an India-wide public platform; this repository demonstrates a complete
-working journey on a limited pilot dataset.
+The long-term vision is an India-wide observatory. The current repository is a **16-district pilot**, not a complete national dataset or a production government information system.
 
-> **Data notice:** the 16 pilot districts carry clearly labelled **prototype sample
-> indicator values** so the full flow can be demonstrated. They are **not official
-> statistics**, and complete national coverage is not claimed. Every value carries a
-> unit, reference-period note, source and status; unavailable values are shown as
-> unavailable, never as zero. Replace the sample values with verified official data
-> (see the source register) before publishing any figure.
+> **Important data notice:** The pilot contains 16 districts across 16 states/UTs, seven indicator definitions and 112 district-indicator rows. Two observations are unavailable. Numeric indicator values are explicitly labelled **prototype sample data**; they are not verified official statistics. The source register lists relevant government portals, but a portal-level link does not establish that a sample value was extracted from or verified against a specific official dataset. Do not cite pilot values as official district performance.
 
-## Features
+## Implemented features
 
-- **Home + 2D map explorer** (Leaflet) with pilot-district headquarters pins, search,
-  and a list alternative that works without the map
-- **District directory & profiles** — overview, indicators, demographics/education/health,
-  infrastructure, economy/agriculture, schemes, public directory, history/culture, sources
-- **District comparison** with charts and exact-value tables
-- **Analytics dashboard** — descriptive statistics, correlation, and reproducible
-  K-Means clustering (k = 2–5, standardised features, elbow/silhouette, cluster
-  profiles, exclusions and limitations)
-- **Data & Indices** catalogue with the official source register (LGD, Census, NFHS,
-  UDISE+, AISHE, data.gov.in, PMGSY, MoRTH, Jal Jeevan Mission, MoSPI, Bhuvan, Sansad…)
-- Government schemes directory with official programme portals and monitoring links
-- Infrastructure resource directory linking to official roads, railways, education, health, water, power, GIS and cross-sector dashboards; each link describes its available geographic scope
-- Public Directory links to the current Digital Sansad Lok Sabha members list (`https://sansad.in/ls/members`)
-- Live district/state search suggestions with direct navigation to a selected district profile
-- Reports (CSV download), About/Methodology, and a validated correction-request form persisted in SQLite
-- **Flask REST API** + SQLite, seeded from CSVs; **pandas/scikit-learn** analysis scripts
+- Overview page with district/state search, pilot counts and theme navigation.
+- Leaflet map with pilot district-headquarters markers. These are points, not district boundary polygons.
+- Searchable directory and profiles for 16 pilot districts.
+- District comparison with side-by-side indicator table and visual comparison.
+- Analytics: descriptive statistics, correlation API and K-Means clustering support. Clustering uses complete-case rows and reports exclusions.
+- Data & Indices: seven-indicator catalogue and portal-level source register.
+- Government schemes: directory of official programme portals; not live district-wise scheme tracking.
+- Infrastructure: sector-wise official resource links; not a live infrastructure asset database.
+- History & culture: category structure; district-level content still requires research and verification.
+- Public directory: official Lok Sabha members link and category structure; not a complete district-office contact database.
+- Reports: pilot indicator CSV export.
+- About and correction form; submissions are stored in local SQLite for review.
+- Flask REST API + SQLite; Pandas / NumPy / Scikit-learn analysis scripts; Pytest checks.
 
-## Tech stack
+## Technology
 
-| Component | Technology |
-| --- | --- |
+| Layer | Technology |
+|---|---|
 | Frontend | React + Vite |
-| 2D map | Leaflet (+ GeoJSON pins; boundaries later) |
-| Backend | Python Flask (REST API) |
-| Database | SQLite (prototype) → PostgreSQL/PostGIS later |
+| Map | Leaflet + OpenStreetMap tiles |
+| Backend | Python + Flask REST API |
+| Database | SQLite prototype |
 | Processing | Pandas + NumPy |
-| ML | Scikit-learn (K-Means) |
+| Machine learning | Scikit-learn (K-Means) |
+| Tests | Pytest |
 
-## Project structure
+## Repository structure
 
+```text
+frontend/       React + Vite application
+backend/        Flask API, database layer and analytics service
+data/           district master, pilot indicators, source register and dictionary
+analysis/       data quality, descriptive statistics, correlation and K-Means
+scripts/        repeatable data validation utility
+tests/          API and CSV data tests
+docs/           architecture, API and methodology
+reports/        academic report, analysis notes and screenshot evidence
 ```
-bharat-district-development-observatory/
-├── frontend/            React + Vite app (src/components, src/pages, src/services)
-├── backend/             Flask API (app.py, database/, services/)
-├── data/                raw / interim / processed CSVs, data dictionary
-├── analysis/            data quality, statistics, correlation, K-Means scripts
-├── tests/               API + data tests (pytest)
-├── docs/                architecture, data dictionary, API reference
-├── reports/             screenshots and progress reports
-└── README.md
-```
 
-## How to run
+## Run locally
 
-Prerequisites: Python 3.10+, Node.js LTS + npm.
+Prerequisites: Python 3.10+, Node.js LTS with npm, and Git.
 
-### 1. Backend (terminal 1)
+### Backend (terminal 1)
 
 ```bash
 cd backend
 python -m venv .venv
-# Windows PowerShell:  .venv\Scripts\Activate.ps1
+# Windows PowerShell:  .venv\\Scripts\\Activate.ps1
 # macOS/Linux:         source .venv/bin/activate
 pip install -r requirements.txt
 python app.py
-# API at http://127.0.0.1:5000  — try http://127.0.0.1:5000/api/health
 ```
 
-The SQLite database is created and seeded automatically from `data/processed/*.csv`
-on first run. Delete `backend/database/bddo_dev.db` to re-seed after editing CSVs.
+API health check: `http://127.0.0.1:5000/api/health`.
 
-### 2. Frontend (terminal 2)
+### Frontend (terminal 2)
 
 ```bash
 cd frontend
 npm install
 npm run dev
-# App at http://localhost:5173  (Vite proxies /api to Flask on :5000)
 ```
 
-If the backend is offline, the UI falls back to the bundled pilot dataset
-(`frontend/src/data/pilotData.js`) so the demo still works; the correction form
-and backend clustering metrics need Flask running.
+Open `http://localhost:5173`. Vite proxies `/api` requests to Flask on port 5000.
 
-### 3. Analysis scripts
+### Validate data and run analysis
+
+Run from the repository root:
 
 ```bash
-cd analysis
-python 01_data_quality.py
-python 02_descriptive_analysis.py
-python 03_correlation.py
-python 04_kmeans_clustering.py   # writes data/processed/district_clusters.csv
+python scripts/validate_project_data.py
+python analysis/01_data_quality.py
+python analysis/02_descriptive_analysis.py
+python analysis/03_correlation.py
+python analysis/04_kmeans_clustering.py --clusters 3
 ```
 
-### 4. Tests
+The K-Means script uses complete-case rows, `random_state=42` and `n_init=10`; it reports exclusions and writes `data/processed/district_clusters.csv`. Missing values are not imputed or converted to zero.
+
+### Run tests
 
 ```bash
+pip install -r backend/requirements.txt
 pip install pytest
 python -m pytest tests/ -q
 ```
 
-## API
+## Documentation and evidence
 
-See [docs/api.md](docs/api.md). Main endpoints: `/api/health`, `/api/states`,
-`/api/districts?search=`, `/api/districts/{id}`, `/indicators`, `/projects`,
-`/facilities`, `/officials`, `/api/compare?district_ids=1,2`, `/api/sources/{id}`,
-`/api/analytics/stats`, `/api/analytics/correlation`, `/api/analytics/clusters?k=3`,
-`POST /api/corrections`.
+- [Academic project report](reports/BDDO_Academic_Project_Report.md)
+- [Website screenshot gallery](reports/screenshots/README.md)
+- [Data and analytics methodology](docs/methodology.md)
+- [Architecture](docs/architecture.md)
+- [API reference](docs/api.md)
 
-## Data principles
+## Data principles and limitations
 
-- Evidence first: every fact/number traceable to an original publication
-- Neutrality; time transparency (reference period + last-verified date)
-- Comparability: never silently mix incompatible years, definitions or geographies
-- Missing ≠ zero; state-level figures are never attributed to districts
-- Sanctioned, released and spent amounts stay in separate fields
-- Public directory: officially published office contacts only, never private details
-- Progressive coverage: expand only as data is verified
-
-## Screenshots
-
-The project interface includes the home/map explorer, district directory, district comparison,
-analytics and clustering, data catalogue, scheme and infrastructure resource directories,
-public directory, and correction-request form. Screenshots are maintained separately from
-source data so that the README does not imply that screenshots are live application data.
+- Missing is not zero; unavailable values remain null.
+- Do not compare incompatible definitions, geographies or reference periods.
+- Record exact source publication/dataset references, not only portal homepages.
+- The source register is portal-level and needs dataset-level citations.
+- Scheme and infrastructure pages are resource directories, not live tracking systems.
+- The map shows headquarters pins, not district boundaries.
+- History/culture and district office directory content is incomplete.
+- SQLite is for local prototyping, not national multi-user deployment.
+- Production deployment, full browser testing, security audit and accessibility audit are not claimed.
 
 ## Roadmap
 
-1. **MVP (this repo):** map, pilot profiles, dataset, analytics, clustering
-2. More districts and sectors under the same source/quality rules
-3. Licensed boundary GeoJSON + advanced GIS (3D only after 2D works)
-4. Verified district public directory, bilingual content, correction review workflow
-5. National coverage with measured completeness and update ownership
+1. Replace sample values with verified official datasets and exact metadata.
+2. Expand district coverage using LGD identifiers and boundary-version crosswalks.
+3. Add licensed district boundary polygons and map-based selection.
+4. Populate district knowledge and public-directory records from verifiable sources.
+5. Add review roles, bilingual content, accessibility and mobile testing.
+6. Evaluate PostgreSQL/PostGIS and production deployment after data governance is established.
 
 ## Licence
 
-See [LICENSE](LICENSE) — choose a licence before publishing. Government datasets
-and map tiles retain their own licences and attribution terms.
+See [LICENSE](LICENSE). A software licence has not yet been selected. Government datasets and map tiles retain their own licences and attribution requirements.

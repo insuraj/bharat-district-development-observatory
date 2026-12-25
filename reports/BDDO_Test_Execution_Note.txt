@@ -1,0 +1,12 @@
+BDDO TEST EXECUTION NOTE
+
+Executed in the available local validation environment:
+- python scripts/validate_project_data.py: passed (16 districts, 112 indicator rows, 2 unavailable values, 16 source entries; no duplicate keys or out-of-range percentages).
+- python analysis/04_kmeans_clustering.py --clusters 3: completed; 14 complete-case districts and 2 districts excluded because of incomplete observations.
+- python -m pytest tests/test_data.py -q: 2 passed.
+
+Not completed in this environment:
+- Full API test collection. Flask was not installed in the temporary validation environment, so tests/test_api.py could not be collected.
+- Frontend npm install/build and browser end-to-end testing.
+
+These results are limited to the checks listed above. Run the complete setup and test commands in README.md on the target development machine before academic submission or deployment.

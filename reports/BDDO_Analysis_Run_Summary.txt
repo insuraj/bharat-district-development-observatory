@@ -1,0 +1,16 @@
+BDDO ANALYSIS RUN SUMMARY
+
+Command: python analysis/04_kmeans_clustering.py --clusters 3
+
+Complete-case districts: 14
+Excluded for incomplete indicator values: 2 (Guwahati (Kamrup Metropolitan), Ranchi)
+
+Candidate cluster diagnostics:
+k=2 | inertia=56.977 | silhouette=0.352
+k=3 | inertia=36.708 | silhouette=0.274
+k=4 | inertia=30.513 | silhouette=0.209
+k=5 | inertia=24.827 | silhouette=0.174
+
+The script wrote data/processed/district_clusters.csv.
+
+Interpretation: clusters are analytical groupings, not rankings or causal findings. All indicator values in this pilot are sample data, not official statistics.
