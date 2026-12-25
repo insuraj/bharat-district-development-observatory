@@ -1,0 +1,29 @@
+# JavaScript / frontend
+node_modules/
+dist/
+
+# Environment files (keep example templates)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local databases and logs
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# Operating system / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
