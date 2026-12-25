@@ -1,7 +1,5 @@
 # BDDO website screenshot gallery
 
-Captured on 25 December 2026.
-
 | No. | Screenshot filename | Page / section |
 |---:|---|---|
 | 1 | `01-home-overview-top.webp` | Home overview, search and headline counts |
@@ -18,7 +16,5 @@ Captured on 25 December 2026.
 | 12 | `12-public-directory.webp` | Public directory |
 | 13 | `13-reports-and-research.webp` | CSV download page |
 | 14 | `14-about-and-correction-form.webp` | About, methodology and correction form |
-
-The original WebP screenshots are included in the BDDO repository completion pack. Add them to this folder to make the image gallery available in GitHub.
 
 These captures show the interface as it appeared during the demonstration. Resource-directory links lead to external portals; they should not be interpreted as live feeds. The map markers are district-headquarters points, not district boundary polygons.
