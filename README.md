@@ -26,9 +26,11 @@ working journey on a limited pilot dataset.
   profiles, exclusions and limitations)
 - **Data & Indices** catalogue with the official source register (LGD, Census, NFHS,
   UDISE+, AISHE, data.gov.in, PMGSY, MoRTH, Jal Jeevan Mission, MoSPI, Bhuvan, Sansad…)
-- Government & Schemes, Infrastructure, History & Culture, Public Directory,
-  Reports (CSV download), About/Methodology, and a **correction-request form**
-  saved by the backend
+- Government schemes directory with official programme portals and monitoring links
+- Infrastructure resource directory linking to official roads, railways, education, health, water, power, GIS and cross-sector dashboards; each link describes its available geographic scope
+- Public Directory links to the current Digital Sansad Lok Sabha members list (`https://sansad.in/ls/members`)
+- Live district/state search suggestions with direct navigation to a selected district profile
+- Reports (CSV download), About/Methodology, and a validated correction-request form persisted in SQLite
 - **Flask REST API** + SQLite, seeded from CSVs; **pandas/scikit-learn** analysis scripts
 
 ## Tech stack
@@ -125,19 +127,17 @@ See [docs/api.md](docs/api.md). Main endpoints: `/api/health`, `/api/states`,
 
 ## Screenshots
 
-_Add screenshots here before submission (home/map, district profile, comparison,
-analytics/clustering)._ Save them under `reports/` and link them like:
-
-```markdown
-![Home and map](reports/screenshot-home.png)
-```
+The project interface includes the home/map explorer, district directory, district comparison,
+analytics and clustering, data catalogue, scheme and infrastructure resource directories,
+public directory, and correction-request form. Screenshots are maintained separately from
+source data so that the README does not imply that screenshots are live application data.
 
 ## Roadmap
 
 1. **MVP (this repo):** map, pilot profiles, dataset, analytics, clustering
 2. More districts and sectors under the same source/quality rules
 3. Licensed boundary GeoJSON + advanced GIS (3D only after 2D works)
-4. Verified public directory, bilingual content, correction workflow
+4. Verified district public directory, bilingual content, correction review workflow
 5. National coverage with measured completeness and update ownership
 
 ## Licence
