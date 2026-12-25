@@ -34,6 +34,9 @@ def test_clusters():
     assert client.get("/api/analytics/clusters?k=9").status_code == 400
 
 def test_correction_request():
-    r = client.post("/api/corrections", json={"district": "Jaipur", "message": "Please verify."})
+    r = client.post("/api/corrections", json={"name": "Test User", "email": "test@example.org",
+        "district": "Jaipur", "field": "Water", "message": "Please verify."})
     assert r.status_code == 201 and r.get_json()["status"] == "pending review"
     assert client.post("/api/corrections", json={}).status_code == 400
+    assert client.post("/api/corrections", json={"message": "   "}).status_code == 400
+    assert client.post("/api/corrections", json={"email": "not-an-email", "message": "Please verify."}).status_code == 400
