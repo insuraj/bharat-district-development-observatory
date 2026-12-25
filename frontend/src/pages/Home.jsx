@@ -7,37 +7,38 @@ export default function Home({ openDistrict, go }) {
   const [query, setQuery] = useState('');
   useEffect(() => { fetchDistricts(query).then(setDistricts); }, [query]);
   return (
-    <main>
+    <main className="home-main">
       <section className="hero">
-        <h1>Understanding India's districts, with evidence.</h1>
-        <p>Select a pilot district on the map or search below to open its profile,
-           indicators, sources and analytics.</p>
-        <p className="notice"><strong>Academic prototype:</strong> {pilotData.districts.length} pilot districts.
-           Indicator values are clearly labelled prototype sample data — replace them with verified
-           official data before publication. Complete national coverage is not claimed.</p>
-        <input aria-label="Search districts" placeholder="Search district or state, e.g. Jaipur"
-          value={query} onChange={(e) => setQuery(e.target.value)} />
-      </section>
-      <IndiaMap districts={districts} onSelect={openDistrict} />
-      <section>
-        <h2>Pilot districts</h2>
-        <div className="grid">
-          {districts.map((d) => (
-            <button key={d.id} className="card" onClick={() => openDistrict(d.id)}>
-              <strong>{d.name}</strong><span>{d.state} · {d.region}</span>
-              <span>HQ: {d.headquarters}</span>
-            </button>
-          ))}
+        <div className="eyebrow">BHARAT DISTRICT DEVELOPMENT OBSERVATORY</div>
+        <h1>India, understood district by district.</h1>
+        <p>Explore local development through data, compare districts and discover the indicators shaping regional outcomes.</p>
+        <div className="hero-search">
+          <input aria-label="Search districts" placeholder="Search a district or state…" value={query}
+            onChange={(e) => setQuery(e.target.value)} />
+          <button onClick={() => go('districts')}>Explore districts</button>
         </div>
-        {districts.length === 0 && <p>No pilot district matches “{query}”.</p>}
       </section>
-      <section className="grid">
-        {[['Education', 'data'], ['Health', 'data'], ['Infrastructure', 'infrastructure'],
-          ['Economy', 'data'], ['Schemes & projects', 'schemes'], ['Analytics & clustering', 'analytics']]
-          .map(([label, page]) => (
-            <button key={label} className="card" onClick={() => go(page)}><strong>{label}</strong></button>
-          ))}
+      <section className="metrics" aria-label="Observatory coverage">
+        <div className="metric"><strong>{pilotData.districts.length}</strong><span>Districts mapped</span></div>
+        <div className="metric"><strong>{new Set(pilotData.districts.map((d) => d.state)).size}</strong><span>States represented</span></div>
+        <div className="metric"><strong>{pilotData.indicators.length}</strong><span>Development indicators</span></div>
+        <div className="metric"><strong>{pilotData.sources.length}</strong><span>Official source portals</span></div>
       </section>
+      <section className="section-heading"><div><div className="eyebrow">EXPLORE INDIA</div><h2>Districts on the map</h2></div>
+        <button className="text-button" onClick={() => go('districts')}>View district directory →</button></section>
+      <IndiaMap districts={districts} onSelect={openDistrict} />
+      <section className="section-heading"><div><div className="eyebrow">DISCOVER THE DATA</div><h2>Explore by theme</h2></div></section>
+      <div className="feature-grid">
+        {[['Development indicators','Education, health and household amenities','data'],
+          ['District comparison','Compare outcomes across two districts','compare'],
+          ['Data analytics','Descriptive statistics and K-Means clustering','analytics'],
+          ['Government schemes','Public programmes and development initiatives','schemes'],
+          ['Infrastructure','Connectivity and essential public facilities','infrastructure'],
+          ['History & culture','District heritage, identity and destinations','culture']]
+          .map(([title,desc,page]) => <button key={page} className="feature-card" onClick={() => go(page)}>
+            <strong>{title}</strong><span>{desc}</span><span className="feature-arrow">Explore →</span></button>)}
+      </div>
+      {districts.length === 0 && <p className="empty-state">No district matches “{query}”. Try another name or state.</p>}
     </main>
   );
 }
