@@ -4,6 +4,7 @@ Run:  python app.py   (http://127.0.0.1:5000)
 Prototype pilot dataset: indicator values are clearly labelled sample data.
 """
 from flask import Flask, jsonify, request, abort
+import re
 from flask_cors import CORS
 from database.db import connect, init_db
 from services import analytics
@@ -119,14 +120,35 @@ def clusters():
 
 @app.post("/api/corrections")
 def corrections():
-    data = request.get_json(silent=True) or {}
-    if not data.get("message"):
-        abort(400, description="message is required")
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        abort(400, description="A JSON object is required")
+    values = {
+        "name": str(data.get("name") or "").strip(),
+        "email": str(data.get("email") or "").strip(),
+        "district": str(data.get("district") or "").strip(),
+        "field": str(data.get("field") or "").strip(),
+        "message": str(data.get("message") or "").strip(),
+    }
+    if not values["message"]:
+        abort(400, description="Correction details are required")
+    if len(values["message"]) > 5000:
+        abort(400, description="Correction details must be 5000 characters or fewer")
+    limits = {"name": 120, "email": 254, "district": 120, "field": 120}
+    for key, limit in limits.items():
+        if len(values[key]) > limit:
+            abort(400, description=f"{key} must be {limit} characters or fewer")
+    if values["email"] and not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", values["email"]):
+        abort(400, description="Enter a valid email address")
     conn = connect()
-    cur = conn.execute(
-        "INSERT INTO correction_requests(name,email,district,field,message) VALUES (?,?,?,?,?)",
-        (data.get("name"), data.get("email"), data.get("district"), data.get("field"), data["message"]))
-    conn.commit(); rid = cur.lastrowid; conn.close()
+    try:
+        cur = conn.execute(
+            "INSERT INTO correction_requests(name,email,district,field,message) VALUES (?,?,?,?,?)",
+            (values["name"], values["email"], values["district"], values["field"], values["message"]))
+        conn.commit()
+        rid = cur.lastrowid
+    finally:
+        conn.close()
     return jsonify({"id": rid, "status": "pending review"}), 201
 
 @app.errorhandler(404)
