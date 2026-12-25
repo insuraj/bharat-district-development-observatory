@@ -138,7 +138,7 @@ def corrections():
     for key, limit in limits.items():
         if len(values[key]) > limit:
             abort(400, description=f"{key} must be {limit} characters or fewer")
-    if values["email"] and not re.fullmatch(r"[^\\s@]+@[^\\s@]+\\.[^\\s@]+", values["email"]):
+    if values["email"] and not re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", values["email"]):
         abort(400, description="Enter a valid email address")
     conn = connect()
     try:
