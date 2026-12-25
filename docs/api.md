@@ -16,4 +16,4 @@
 | GET /api/analytics/stats | Descriptive statistics |
 | GET /api/analytics/correlation | Correlation matrix |
 | GET /api/analytics/clusters?k=3 | K-Means assignments, profiles, exclusions |
-| POST /api/corrections | Submit a correction request |
+| POST /api/corrections | Submit a correction request; stored in SQLite with pending-review status and input validation |
