@@ -1,0 +1,17 @@
+source_id,publisher,title,url,use_and_caution
+SRC-001,Ministry of Panchayati Raj,Local Government Directory,https://lgdirectory.gov.in/,"District identity, codes and administrative units"
+SRC-002,Census of India,Census publications,https://censusindia.gov.in/,Population and demographic baseline (label reference year)
+SRC-003,IIPS / NFHS,National Family Health Survey,https://www.nfhsiips.in/,"Health, nutrition and household indicators"
+SRC-004,Ministry of Education,UDISE+,https://udiseplus.gov.in/,"School infrastructure, enrolment and teachers"
+SRC-005,Ministry of Education,AISHE,https://aishe.gov.in/,Higher education institutions and enrolment
+SRC-006,Government of India,Open Government Data,https://www.data.gov.in/,Cross-department datasets; inspect metadata and licence
+SRC-007,Ministry of Rural Development,PMGSY,https://pmgsy.nic.in/,Rural road connectivity
+SRC-008,MoRTH,Ministry of Road Transport and Highways,https://morth.nic.in/,Highways and road transport
+SRC-009,Ministry of Jal Shakti,Jal Jeevan Mission,https://jaljeevanmission.gov.in/,Household tap-water connections
+SRC-010,MoSPI,Ministry of Statistics and Programme Implementation,https://mospi.gov.in/,Official statistical publications
+SRC-011,ISRO,Bhuvan,https://bhuvan.nrsc.gov.in/,GIS and satellite-related information; check reuse terms
+SRC-012,Lok Sabha,Sansad — Members,https://sansad.in/ls/members,Members of Parliament
+SRC-013,Ministry of Health and Family Welfare,HMIS,https://hmis.mohfw.gov.in/,Health services and facility reporting
+SRC-014,Ministry of Rural Development,PMAY-G,https://pmayg.nic.in/,Rural housing
+SRC-015,Ministry of Agriculture,PM-KISAN,https://pmkisan.gov.in/,Farmer beneficiaries
+SRC-016,Ministry of Rural Development,MGNREGA,https://nrega.nic.in/,Rural employment and person-days

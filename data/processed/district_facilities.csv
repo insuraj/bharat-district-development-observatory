@@ -1,0 +1,2 @@
+facility_id,district_id,name,type,address,latitude,longitude,source_id,data_status
+1,1,Sample facility record (replace with verified facility),Public facility,,,,,sample

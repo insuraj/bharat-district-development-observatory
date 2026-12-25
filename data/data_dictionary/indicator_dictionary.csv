@@ -1,0 +1,8 @@
+indicator_code,display_label,category,unit,intended_source,definition_note
+female_school_attendance,Women aged 6+ who ever attended school,Education,percent,NFHS / IIPS,"Confirm exact definition, denominator and survey round from the source file before publishing real values."
+women_10yr_schooling,Women with 10+ years of schooling,Education,percent,NFHS / IIPS,"Confirm exact definition, denominator and survey round from the source file before publishing real values."
+anc_4_visits,Mothers with at least 4 antenatal care visits,Health,percent,NFHS / IIPS,"Confirm exact definition, denominator and survey round from the source file before publishing real values."
+institutional_births,Institutional births,Health,percent,NFHS / IIPS,"Confirm exact definition, denominator and survey round from the source file before publishing real values."
+skilled_birth_attendance,Births attended by skilled health personnel,Health,percent,NFHS / IIPS,"Confirm exact definition, denominator and survey round from the source file before publishing real values."
+electricity_access,Population in households with electricity,Household amenities,percent,NFHS / IIPS,"Confirm exact definition, denominator and survey round from the source file before publishing real values."
+improved_water,Population using an improved drinking-water source,Household amenities,percent,NFHS / IIPS,"Confirm exact definition, denominator and survey round from the source file before publishing real values."

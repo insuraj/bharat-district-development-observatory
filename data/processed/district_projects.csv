@@ -1,0 +1,2 @@
+project_id,district_id,name,sector,agency,status,sanctioned_amount,released_amount,expenditure,source_id,data_status
+1,1,Sample project record (replace with official record),Infrastructure,,under_verification,,,,,sample

@@ -1,0 +1,15 @@
+district_id,district_name,state_name,cluster
+1,Jaipur,Rajasthan,0
+2,Lucknow,Uttar Pradesh,2
+3,Patna,Bihar,2
+4,Indore,Madhya Pradesh,1
+5,Ahmedabad,Gujarat,0
+6,Pune,Maharashtra,0
+7,Bengaluru Urban,Karnataka,0
+8,Chennai,Tamil Nadu,2
+9,Hyderabad,Telangana,1
+10,Kochi (Ernakulam),Kerala,1
+11,Kolkata,West Bengal,0
+13,Bhubaneswar (Khordha),Odisha,0
+15,Dehradun,Uttarakhand,1
+16,Ludhiana,Punjab,0

@@ -1,0 +1,261 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 1,
+        "district": "Jaipur",
+        "state": "Rajasthan",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.7873,
+          26.9124
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 2,
+        "district": "Lucknow",
+        "state": "Uttar Pradesh",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.9462,
+          26.8467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 3,
+        "district": "Patna",
+        "state": "Bihar",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.1376,
+          25.5941
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 4,
+        "district": "Indore",
+        "state": "Madhya Pradesh",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.8577,
+          22.7196
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 5,
+        "district": "Ahmedabad",
+        "state": "Gujarat",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          72.5714,
+          23.0225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 6,
+        "district": "Pune",
+        "state": "Maharashtra",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          73.8567,
+          18.5204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 7,
+        "district": "Bengaluru Urban",
+        "state": "Karnataka",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77.5946,
+          12.9716
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 8,
+        "district": "Chennai",
+        "state": "Tamil Nadu",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          80.2707,
+          13.0827
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 9,
+        "district": "Hyderabad",
+        "state": "Telangana",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.4867,
+          17.385
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 10,
+        "district": "Kochi (Ernakulam)",
+        "state": "Kerala",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76.2999,
+          9.9816
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 11,
+        "district": "Kolkata",
+        "state": "West Bengal",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          88.3639,
+          22.5726
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 12,
+        "district": "Guwahati (Kamrup Metropolitan)",
+        "state": "Assam",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          91.7362,
+          26.1445
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 13,
+        "district": "Bhubaneswar (Khordha)",
+        "state": "Odisha",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.8245,
+          20.2961
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 14,
+        "district": "Ranchi",
+        "state": "Jharkhand",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          85.3096,
+          23.3441
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 15,
+        "district": "Dehradun",
+        "state": "Uttarakhand",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78.0322,
+          30.3165
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "district_id": 16,
+        "district": "Ludhiana",
+        "state": "Punjab",
+        "note": "Headquarters point only; not a district boundary."
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          75.8573,
+          30.901
+        ]
+      }
+    }
+  ]
+}

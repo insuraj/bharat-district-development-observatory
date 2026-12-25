@@ -1,0 +1,17 @@
+district_id,district_name,state_name,headquarters,latitude,longitude,region,lgd_code,data_status
+1,Jaipur,Rajasthan,Jaipur,26.9124,75.7873,North,,under_verification
+2,Lucknow,Uttar Pradesh,Lucknow,26.8467,80.9462,North,,under_verification
+3,Patna,Bihar,Patna,25.5941,85.1376,East,,under_verification
+4,Indore,Madhya Pradesh,Indore,22.7196,75.8577,Central,,under_verification
+5,Ahmedabad,Gujarat,Ahmedabad,23.0225,72.5714,West,,under_verification
+6,Pune,Maharashtra,Pune,18.5204,73.8567,West,,under_verification
+7,Bengaluru Urban,Karnataka,Bengaluru,12.9716,77.5946,South,,under_verification
+8,Chennai,Tamil Nadu,Chennai,13.0827,80.2707,South,,under_verification
+9,Hyderabad,Telangana,Hyderabad,17.385,78.4867,South,,under_verification
+10,Kochi (Ernakulam),Kerala,Kakkanad,9.9816,76.2999,South,,under_verification
+11,Kolkata,West Bengal,Kolkata,22.5726,88.3639,East,,under_verification
+12,Guwahati (Kamrup Metropolitan),Assam,Guwahati,26.1445,91.7362,North-East,,under_verification
+13,Bhubaneswar (Khordha),Odisha,Bhubaneswar,20.2961,85.8245,East,,under_verification
+14,Ranchi,Jharkhand,Ranchi,23.3441,85.3096,East,,under_verification
+15,Dehradun,Uttarakhand,Dehradun,30.3165,78.0322,North,,under_verification
+16,Ludhiana,Punjab,Ludhiana,30.901,75.8573,North,,under_verification
